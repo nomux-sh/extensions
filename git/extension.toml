@@ -3,7 +3,7 @@
 [extension]
 id = "nomux.git"
 name = "Git"
-version = "0.2.0"
+version = "0.3.0"
 api = "^0.1"
 
 [daemon]
