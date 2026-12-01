@@ -1418,7 +1418,7 @@ dependencies = [
 
 [[package]]
 name = "nomux-git"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "gix",
  "gix-notify",

@@ -1,6 +1,6 @@
 [package]
 name = "nomux-git"
-version = "0.1.0"
+version = "0.2.0"
 description = "The daemon part of the nomux git extension"
 edition.workspace = true
 license.workspace = true
