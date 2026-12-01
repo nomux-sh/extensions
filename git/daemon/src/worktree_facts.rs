@@ -203,7 +203,8 @@ fn read_facts(
     }
     facts.has_submodules = Path::new(&facts.path).join(".gitmodules").exists();
     let walk = walk_status(repository)?;
-    facts.is_dirty = walk.changed || repository.state().is_some();
+    facts.is_dirty = walk.changed_files > 0 || repository.state().is_some();
+    facts.changed_files = Some(walk.changed_files);
     facts.ignored_paths_truncated = walk.ignored.len() > MAX_IGNORED_PATHS;
     facts.ignored_paths = walk.ignored;
     facts.ignored_paths.truncate(MAX_IGNORED_PATHS);
@@ -226,8 +227,9 @@ fn read_facts(
 
 /// What one status walk found.
 struct StatusWalk {
-    /// A staged, unstaged or untracked change that is not ignored.
-    changed: bool,
+    /// The status items that are not ignored: the staged, unstaged and
+    /// untracked changes.
+    changed_files: u32,
     /// The ignored paths, a directory with all its content ignored as one
     /// path that ends with `/`.
     ignored: Vec<String>,
@@ -238,7 +240,7 @@ fn walk_status(repository: &gix::Repository) -> Result<StatusWalk> {
         .status(gix::progress::Discard)?
         .dirwalk_options(|options| options.emit_ignored(Some(EmissionMode::CollapseDirectory)));
     let mut walk = StatusWalk {
-        changed: false,
+        changed_files: 0,
         ignored: Vec::new(),
     };
     for item in platform.into_iter(None)? {
@@ -252,7 +254,7 @@ fn walk_status(repository: &gix::Repository) -> Result<StatusWalk> {
                 }
                 walk.ignored.push(path);
             }
-            _ => walk.changed = true,
+            _ => walk.changed_files += 1,
         }
     }
     walk.ignored.sort();
