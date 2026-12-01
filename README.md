@@ -13,7 +13,7 @@ In development. Versions earlier than 1.0.0 are pre-releases: interfaces can cha
 | Extension | Identifier | Directory | Version | Needs nomux | State |
 |---|---|---|---|---|---|
 | Claude Code adapter | `nomux.agent-claude` | [agent-claude](agent-claude) | [0.1.1](https://github.com/nomux-sh/extensions/releases/tag/agent-claude@0.1.1) | 0.4.0 or later. The kind `prompt` needs 0.5.0 or later | The daemon part is available: the status of a Claude Code session and of its subagents from the hooks of Claude Code, and the install description of the hooks. The UI part is not available yet. |
-| Git | `nomux.git` | [git](git) | [0.2.0](https://github.com/nomux-sh/extensions/releases/tag/git@0.2.0) | 0.4.0 or later. The worktree list of the daemon needs the release after 0.5.0 | The daemon part is available: status, diff, staging, commit, branches, log, blame, worktrees and a status that comes from file events. The UI part is not available yet. |
+| Git | `nomux.git` | [git](git) | [0.3.0](https://github.com/nomux-sh/extensions/releases/tag/git@0.3.0) | 0.4.0 or later. The worktree list of the daemon needs the release after 0.5.0 | The daemon part is available: status, diff, staging, commit, branches, log, blame, worktrees and a status that comes from file events. The UI part is not available yet. |
 
 The manifest of an extension cannot state the nomux version that it needs: the README of the extension states it. No other extension exists yet. The [roadmap](https://github.com/nomux-sh/docs/blob/main/src/content/docs/project/roadmap.md) gives the plan.
 
@@ -51,11 +51,11 @@ The install steps are different for each nomux version:
 
 ### With a released nomux
 
-Download the archive of your computer, examine its checksum, extract it, and give the directory to `nomux ext install`. For the `git` extension 0.2.0 on Linux x86-64:
+Download the archive of your computer, examine its checksum, extract it, and give the directory to `nomux ext install`. For the `git` extension 0.3.0 on Linux x86-64:
 
 ```sh
-tag=git@0.2.0
-archive=nomux-git-0.2.0-x86_64-unknown-linux-musl
+tag=git@0.3.0
+archive=nomux-git-0.3.0-x86_64-unknown-linux-musl
 gh release download "$tag" --repo nomux-sh/extensions --pattern "$archive.tar.gz" --pattern SHA256SUMS
 grep " $archive.tar.gz$" SHA256SUMS | sha256sum --check   # on macOS: shasum -a 256 --check
 tar -xzf "$archive.tar.gz"
@@ -76,7 +76,7 @@ The `main` branch of nomux ([nomux-sh/nomux#120](https://github.com/nomux-sh/nom
 
 ```sh
 nomux ext install git --grant-all --grant fs=<directory with your worktrees>   # the newest release
-nomux ext install git@0.2.0 --grant-all --grant fs=<directory with your worktrees>
+nomux ext install git@0.3.0 --grant-all --grant fs=<directory with your worktrees>
 ```
 
 - The name is the directory of the extension in this repository: `git` or `agent-claude`.

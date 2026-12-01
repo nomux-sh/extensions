@@ -8,6 +8,12 @@ and this extension adheres to [Semantic Versioning](https://semver.org/spec/v2.0
 [git-cliff](https://git-cliff.org) writes this file from the commit subjects.
 The commands are at the top of `cliff.toml` in the repository root.
 
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- Count the changed files of a worktree in the git facts
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
