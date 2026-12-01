@@ -144,6 +144,7 @@ The nomux daemon calls `worktree_facts` for each Project of `nomux worktree ls`.
 |---|---|
 | The worktrees | `HEAD`, `gitdir` and `locked` of each linked worktree in the common git directory. A worktree whose directory does not exist is `is_missing`. |
 | `is_dirty` | One status walk: a staged, unstaged or untracked change that is not ignored, a conflict, or an operation in progress. |
+| `changed_files` | The same status walk: the number of its items that are not ignored. 0 for a clean worktree. Not set when the worktree has an `error`. |
 | `ignored_paths` | The same status walk: each ignored path, a directory whose content is all ignored as one path that ends with `/`. 256 paths at most. |
 | `unpushed_commits` | The commits of `HEAD` that no remote-tracking branch has. Without a remote-tracking branch, the commits that the base branch does not have. The count stops at 1000. |
 | `has_detached_commits` | A detached `HEAD` with a commit that no local branch and no remote-tracking branch has. |

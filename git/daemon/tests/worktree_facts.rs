@@ -167,6 +167,23 @@ fn changes_and_commits_that_are_not_pushed_are_found() {
 }
 
 #[test]
+fn the_changed_files_are_the_changed_new_and_deleted_files_that_are_not_ignored() {
+    let repository = pushed();
+    add_worktree(&repository, "clean", "clean");
+    let mixed = add_worktree(&repository, "mixed", "mixed");
+    commit_in(&mixed, "b.txt", "b\n");
+    fs::write(mixed.join("a.txt"), "changed\n").unwrap();
+    fs::remove_file(mixed.join("b.txt")).unwrap();
+    fs::write(mixed.join("new.txt"), "new\n").unwrap();
+    fs::write(mixed.join(".env"), "SECRET=1\n").unwrap();
+
+    let response = facts(&repository);
+
+    assert_eq!(of(&response, "clean").changed_files, Some(0));
+    assert_eq!(of(&response, "mixed").changed_files, Some(3));
+}
+
+#[test]
 fn without_a_remote_the_commits_that_the_base_branch_does_not_have_are_not_pushed() {
     let repository = TestRepository::with_files(&[("a.txt", "a\n")]);
     let ahead = add_worktree(&repository, "ahead", "ahead");
@@ -283,6 +300,7 @@ fn a_linked_worktree_outside_the_approved_directories_has_only_the_facts_of_the_
             .contains("not in a directory that the user approved")
     );
     assert!(!outside.is_dirty);
+    assert_eq!(outside.changed_files, None);
 }
 
 #[test]
